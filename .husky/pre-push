@@ -1,0 +1,4 @@
+#!/usr/bin/env sh
+echo "Running pre-push checks..."
+unset $(git rev-parse --local-env-vars)
+npm run validate

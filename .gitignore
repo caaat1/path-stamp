@@ -1,0 +1,9 @@
+# npm: installed packages
+node_modules/
+
+# house convention: the lockfile is not committed (OneDrive-synced solo
+# repos; revisit if the project gains consumers or CI)
+package-lock.json
+
+# husky: the hook runner it generates on install
+/.husky/_/

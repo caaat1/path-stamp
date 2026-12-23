@@ -9,8 +9,8 @@
       "whole": "<!doctype\\b[^>\\[]*(?:\\[[^\\]]*\\][^>]*)?>"
     },
     "encoding": {
-      "start": "(?:#.*\\r?\\n)??#.*?coding[:=][ \\t]*[-\\w.]",
-      "whole": "(?:#.*\\r?\\n)??#.*?coding[:=][ \\t]*[-\\w.].*"
+      "start": "(?:#.*\\r?\\n)??#.*?coding[:=][ \\t]*[\\-\\w.]",
+      "whole": "(?:#.*\\r?\\n)??#.*?coding[:=][ \\t]*[\\-\\w.].*"
     },
     "parserDirective": {
       "start": "#[ \\t]*(?:check|escape|syntax)[ \\t]*=",
@@ -18,7 +18,7 @@
     },
     "phpTag": {
       "start": "<\\?php\\b",
-      "whole": "<\\?php(?:[ \\t]+declare[ \\t]*\\([^()\\r\\n]*\\);)?"
+      "whole": "<\\?php(?:[ \\t]+declare[ \\t]*\\([^\\(\\)\\r\\n]*\\);)?"
     },
     "pragma": {
       "start": "/\\*\\*?(?:(?!\\*/)[\\s\\S])*?@(?:flow|format|jest-|noflow|noformat|noprettier|prettier)",

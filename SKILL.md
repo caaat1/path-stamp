@@ -22,10 +22,10 @@ still the user's decision.
 ## The commands
 
 Run inside the target repository, with `<skill>` as this file's folder
-(Node 24 or later, git, nothing to install):
+(Node 24.15 or later, git, nothing to install):
 
 ```sh
-node <skill>/script/path-stamp.mjs <command> [path…] [--dry-run] [--full]
+node <skill>/script/index.ts <command> [path…] [--dry-run] [--full]
 ```
 
 - `check` reports missing, stale and misplaced stamps and changes nothing.
@@ -105,7 +105,7 @@ Don't guess, and don't edit the script. Work it out, then ask:
    - never: the type goes in the `file` list of `none`, in either file.
 4. Run `preview` on a real file of that type, and give the result to the
    language's own checker where there is one. After a change to
-   `language.json`, also run `node --test script/*.test.mjs` in `<skill>`.
+   `language.json`, also run `node --test "script/**/*.test.ts"` in `<skill>`.
 
 A type whose comments work like a known language's joins that language:
 

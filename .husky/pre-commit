@@ -1,0 +1,6 @@
+#!/usr/bin/env sh
+echo "Running pre-commit checks..."
+npx lint-staged || exit 1
+npm run -s type-check || exit 1
+unset $(git rev-parse --local-env-vars)
+npm test
