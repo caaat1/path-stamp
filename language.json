@@ -1,0 +1,245 @@
+{
+  "head": {
+    "charset": {
+      "start": "@charset",
+      "whole": "@charset \"[^\"\\r\\n]*\";"
+    },
+    "doctype": {
+      "start": "<!doctype\\b",
+      "whole": "<!doctype\\b[^>\\[]*(?:\\[[^\\]]*\\][^>]*)?>"
+    },
+    "encoding": {
+      "start": "(?:#.*\\r?\\n)??#.*?coding[:=][ \\t]*[-\\w.]",
+      "whole": "(?:#.*\\r?\\n)??#.*?coding[:=][ \\t]*[-\\w.].*"
+    },
+    "parserDirective": {
+      "start": "#[ \\t]*(?:check|escape|syntax)[ \\t]*=",
+      "whole": "#[ \\t]*(?:check|escape|syntax)[ \\t]*=.*(?:\\r?\\n#[ \\t]*(?:check|escape|syntax)[ \\t]*=.*)*"
+    },
+    "phpTag": {
+      "start": "<\\?php\\b",
+      "whole": "<\\?php(?:[ \\t]+declare[ \\t]*\\([^()\\r\\n]*\\);)?"
+    },
+    "pragma": {
+      "start": "/\\*\\*?(?:(?!\\*/)[\\s\\S])*?@(?:flow|format|jest-|noflow|noformat|noprettier|prettier)",
+      "whole": "/\\*[\\s\\S]*?\\*/"
+    },
+    "shebang": {
+      "start": "#!(?!\\[)",
+      "whole": "#!.*"
+    },
+    "xmlDeclaration": {
+      "start": "<\\?xml\\b",
+      "whole": "<\\?xml\\b[^>]*\\?>"
+    }
+  },
+  "language": {
+    "batch": {
+      "file": [".bat", ".cmd"],
+      "forbid": ["%"],
+      "open": "::"
+    },
+    "css": {
+      "close": "*/",
+      "file": [".css", ".pcss"],
+      "forbid": ["*/"],
+      "head": ["charset"],
+      "open": "/*"
+    },
+    "dash": {
+      "file": [".adb", ".ads", ".hs", ".lua", ".vhd", ".vhdl"],
+      "head": ["shebang"],
+      "open": "--"
+    },
+    "docker": {
+      "file": [".dockerfile", "containerfile", "dockerfile"],
+      "head": ["parserDirective"],
+      "open": "#"
+    },
+    "hash": {
+      "file": [
+        ".awk",
+        ".bash",
+        ".cmake",
+        ".coffee",
+        ".ex",
+        ".exs",
+        ".fish",
+        ".gql",
+        ".graphql",
+        ".jl",
+        ".mk",
+        ".nix",
+        ".nu",
+        ".pl",
+        ".pm",
+        ".ps1",
+        ".psm1",
+        ".py",
+        ".pyi",
+        ".r",
+        ".rb",
+        ".sh",
+        ".tcl",
+        ".tf",
+        ".zsh",
+        "cmakelists.txt",
+        "commit-msg",
+        "gemfile",
+        "gnumakefile",
+        "makefile",
+        "post-checkout",
+        "post-commit",
+        "post-merge",
+        "pre-commit",
+        "pre-push",
+        "prepare-commit-msg",
+        "rakefile",
+        "vagrantfile"
+      ],
+      "head": ["shebang", "encoding"],
+      "open": "#"
+    },
+    "html": {
+      "close": "-->",
+      "file": [".htm", ".html"],
+      "forbid": ["--"],
+      "head": ["xmlDeclaration", "doctype"],
+      "open": "<!--",
+      "require": "doctype"
+    },
+    "javascript": {
+      "file": [".cjs", ".cts", ".js", ".jsx", ".mjs", ".mts", ".ts", ".tsx"],
+      "head": ["shebang", "pragma"],
+      "open": "//"
+    },
+    "markup": {
+      "close": "-->",
+      "file": [".svelte", ".vue"],
+      "forbid": ["--"],
+      "head": ["xmlDeclaration", "doctype"],
+      "open": "<!--"
+    },
+    "none": {
+      "file": [
+        ".avif",
+        ".bmp",
+        ".code-workspace",
+        ".conf",
+        ".csv",
+        ".depcheckrc",
+        ".editorconfig",
+        ".env",
+        ".eot",
+        ".example",
+        ".gif",
+        ".gitattributes",
+        ".gitignore",
+        ".gitkeep",
+        ".gitmodules",
+        ".ico",
+        ".ini",
+        ".jpeg",
+        ".jpg",
+        ".json",
+        ".json5",
+        ".jsonc",
+        ".lock",
+        ".log",
+        ".map",
+        ".markdown",
+        ".md",
+        ".mdx",
+        ".mp3",
+        ".mp4",
+        ".npmignore",
+        ".npmrc",
+        ".nvmrc",
+        ".ods",
+        ".odt",
+        ".otf",
+        ".pdf",
+        ".png",
+        ".prettierignore",
+        ".prettierrc",
+        ".snap",
+        ".svg",
+        ".toml",
+        ".tsv",
+        ".ttf",
+        ".txt",
+        ".vscodeignore",
+        ".wav",
+        ".webp",
+        ".woff",
+        ".woff2",
+        ".xlsx",
+        ".xml",
+        ".yaml",
+        ".yarnrc",
+        ".yml",
+        ".zip",
+        "codeowners",
+        "copying",
+        "license",
+        "notice"
+      ]
+    },
+    "percent": {
+      "file": [".erl", ".hrl"],
+      "head": ["shebang"],
+      "open": "%%"
+    },
+    "php": {
+      "file": [".php"],
+      "forbid": ["?>"],
+      "head": ["shebang", "phpTag"],
+      "open": "//",
+      "require": "phpTag"
+    },
+    "quote": {
+      "file": [".vb", ".vbs"],
+      "open": "'"
+    },
+    "semicolon": {
+      "file": [".ahk", ".clj", ".cljc", ".cljs", ".lisp", ".scm"],
+      "head": ["shebang"],
+      "open": ";;"
+    },
+    "slash": {
+      "file": [
+        ".c",
+        ".cc",
+        ".cpp",
+        ".cs",
+        ".cxx",
+        ".dart",
+        ".fs",
+        ".fsx",
+        ".go",
+        ".gradle",
+        ".groovy",
+        ".h",
+        ".hh",
+        ".hpp",
+        ".hxx",
+        ".java",
+        ".kt",
+        ".kts",
+        ".less",
+        ".prisma",
+        ".proto",
+        ".rs",
+        ".sass",
+        ".scala",
+        ".scss",
+        ".sol",
+        ".swift",
+        ".zig",
+        "jenkinsfile"
+      ],
+      "head": ["shebang"],
+      "open": "//"
+    }
+  }
+}
