@@ -37,7 +37,7 @@
       "eslint --flag unstable_native_nodejs_ts_config --fix --no-warn-ignored --max-warnings 0"
     ]
   },
-  "name": "@fibber/path-stamp",
+  "name": "path-stamp",
   "overrides": {
     "katex": "0.19.1",
     "minimatch": "^11.0.8"

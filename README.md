@@ -15,9 +15,9 @@ pasted into a chat or handed to an AI assistant.
 It needs Node 24.15 or later and git. Run it inside a repository:
 
 ```sh
-npx @fibber/path-stamp check
-npx @fibber/path-stamp add --dry-run
-npx @fibber/path-stamp add
+npx path-stamp check
+npx path-stamp add --dry-run
+npx path-stamp add
 ```
 
 | Command          | What it does                                                  |
@@ -40,7 +40,7 @@ can guard a build; a refused command exits with 2.
 Install it in the project:
 
 ```sh
-npm install --save-dev @fibber/path-stamp
+npm install --save-dev path-stamp
 ```
 
 Then, with [lint-staged](https://github.com/lint-staged/lint-staged), let it
