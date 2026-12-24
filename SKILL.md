@@ -100,7 +100,9 @@ Don't guess, and don't edit the script. Work it out, then ask:
 2. Ask the user, showing how such a file would begin and any risk found:
    stamp this type everywhere, only in this project, or never?
 3. Save the answer, a "never" too, so that it isn't asked again:
-   - everywhere: `language.json`;
+   - everywhere: `~/.config/path-stamp/language.json`, the user's own table, in
+     the shape of `language.json`; create it if it isn't there. An update
+     never touches it, while it would overwrite the skill's `language.json`;
    - this project: the same shape in its `.path-stamp.json`;
    - never: the type goes in the `file` list of `none`, in either file.
 4. Run `preview` on a real file of that type, and give the result to the

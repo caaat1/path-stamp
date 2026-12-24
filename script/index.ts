@@ -1,3 +1,7 @@
+#!/usr/bin/env node
+
+import { homedir } from 'node:os'
+
 import { RefusalError, readErrorField } from './refusal.ts'
 import { refusedCode, run } from './run.ts'
 
@@ -12,7 +16,10 @@ function isExpected(error: unknown): boolean {
 
 try {
   const argumentList = process.argv.slice(argvStart)
-  const { exitCode, output } = await run(argumentList, process.cwd())
+  const { exitCode, output } = await run(argumentList, {
+    cwd: process.cwd(),
+    home: homedir(),
+  })
   process.stdout.write(output)
   process.exitCode = exitCode
 } catch (error) {

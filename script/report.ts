@@ -1,3 +1,4 @@
+import { configName } from './config.ts'
 import type { Dictionary } from './dictionary.ts'
 import type { FileRecord } from './examine.ts'
 import { type Count, type TypeCount, message } from './message.ts'
@@ -63,7 +64,7 @@ function describeUndecided(undecidedMap: Dictionary<number>): string {
     count,
     type,
   })).toSorted((left, right) => compareType(left, right))
-  return message.summary.undecided({ entryList })
+  return message.summary.undecided({ entryList, source: configName })
 }
 
 function buildSummary(tally: Tally): string {

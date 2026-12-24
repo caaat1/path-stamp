@@ -136,15 +136,19 @@ const message = {
       `not code, left alone: ${describeFileCount(count)}`,
     nothing: 'nothing to do',
     undecided: (
-      part: Readonly<{ entryList: readonly TypeCount[] }>
+      part: Readonly<{ entryList: readonly TypeCount[]; source: string }>
     ): string => {
       const shownList = part.entryList.map(
         ({ count, type }) => `${type} (${String(count)})`
       )
-      return `undecided file types, ask the user: ${shownList.join(', ')}`
+      return (
+        `undecided file types: ${shownList.join(', ')}\n` +
+        `(say in ${part.source} how each writes a comment, ` +
+        'or that it is not code)'
+      )
     },
   },
-  usage: `Usage: node index.ts <command> [path…] [--dry-run] [--full]
+  usage: `Usage: path-stamp <command> [path…] [--dry-run] [--full]
 
   check    report each stamp that is missing, stale or misplaced; change nothing
   add      stamp each chosen file that has no stamp, and refresh the stale ones
