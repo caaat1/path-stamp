@@ -111,3 +111,8 @@ node script/index.ts check
 
 `npm run validate` checks types, lint and tests; `npm run build` writes the
 package's JavaScript to `dist/`.
+
+## License
+
+Apache-2.0, copyright 2026 Konstantin Golov: see [LICENSE](LICENSE) and
+[NOTICE](NOTICE).

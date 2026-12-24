@@ -20,7 +20,8 @@
   },
   "files": [
     "dist",
-    "language.json"
+    "language.json",
+    "NOTICE"
   ],
   "keywords": [
     "claude-skill",
@@ -30,6 +31,7 @@
     "header",
     "path"
   ],
+  "license": "Apache-2.0",
   "lint-staged": {
     "*.{cjs,cts,js,json,json5,jsonc,md,mjs,mts,ts}": [
       "eslint --flag unstable_native_nodejs_ts_config --fix --no-warn-ignored --max-warnings 0"
