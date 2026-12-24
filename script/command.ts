@@ -2,8 +2,9 @@ import type { FileRecord, FileState } from './examine.ts'
 import { type Count, message } from './message.ts'
 
 type Action = 'refresh' | 'remove' | 'stamp'
+type ChooseAction = (record: FileRecord) => Action | undefined
 type Command = Readonly<{
-  chooseAction: (record: FileRecord) => Action | undefined
+  chooseAction: ChooseAction
   failingList: readonly FileState[]
   name: string
   shownList: readonly FileState[]
@@ -98,14 +99,32 @@ const commandList: readonly Command[] = [
   },
 ]
 
+function pickText(
+  { bare, stamped }: FileRecord,
+  action: Action | undefined
+): string | undefined {
+  if (action === undefined) {
+    return undefined
+  }
+  if (action === 'remove') {
+    return bare
+  }
+  return stamped
+}
+
 function findCommand(name: string): Command | undefined {
   return commandList.find((command) => command.name === name)
 }
 
 export {
   type Action,
+  type ChooseAction,
   type Command,
   actionHeadingList,
+  chooseAdd,
+  chooseRefresh,
+  chooseRemove,
   findCommand,
+  pickText,
   stateHeadingList,
 }

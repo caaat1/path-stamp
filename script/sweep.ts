@@ -4,6 +4,7 @@ import {
   type Action,
   type Command,
   actionHeadingList,
+  pickText,
   stateHeadingList,
 } from './command.ts'
 import type { FileRecord } from './examine.ts'
@@ -51,11 +52,10 @@ function buildStateGroup(
 }
 
 async function apply(root: string, { action, record }: Step): Promise<string> {
-  const { bare, file, stamped } = record
-  if (action === 'remove') {
-    await writeTextFile(path.join(root, file), bare)
-  } else if (action !== undefined && stamped !== undefined) {
-    await writeTextFile(path.join(root, file), stamped)
+  const { file } = record
+  const text = pickText(record, action)
+  if (text !== undefined) {
+    await writeTextFile(path.join(root, file), text)
   }
   return file
 }

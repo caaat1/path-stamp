@@ -1,7 +1,5 @@
 {
   "compilerOptions": {
-    "declaration": false,
-    "isolatedDeclarations": false,
     "noEmit": false,
     "outDir": "dist",
     "rootDir": "script"
