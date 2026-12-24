@@ -1,6 +1,12 @@
 # npm: installed packages
 node_modules/
 
+# npm run build: the published JavaScript
+/dist/
+
+# npm pack: the package as a file
+/*.tgz
+
 # house convention: the lockfile is not committed (OneDrive-synced solo
 # repos; revisit if the project gains consumers or CI)
 package-lock.json

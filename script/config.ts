@@ -26,6 +26,7 @@ type Config = Readonly<{
 
 const configName = '.path-stamp.json'
 const tableName = 'language.json'
+const userTableName = '~/.config/path-stamp/language.json'
 const tableKeyList = ['head', 'language']
 const projectKeyList = ['filter', 'head', 'language', 'path']
 const filterKeyList = ['exclude', 'include']
@@ -49,8 +50,7 @@ function parse(text: string, source: string): Entry {
   return readEntry(value, place, message.expected.object)
 }
 
-async function readSource(file: string, source: string): Promise<Entry> {
-  const text = await readTextFile(file)
+function parseContent(text: string | undefined, source: string): Entry {
   if (text === undefined) {
     throw new RefusalError(
       message.problem.unreadable({
@@ -60,6 +60,10 @@ async function readSource(file: string, source: string): Promise<Entry> {
     )
   }
   return parse(text, source)
+}
+
+async function readSource(file: string, source: string): Promise<Entry> {
+  return parseContent(await readTextFile(file), source)
 }
 
 function readFilterList(value: unknown, key: string): readonly string[] {
@@ -105,6 +109,28 @@ async function readTable(): Promise<Layer> {
   return readLayer(entry, tableName)
 }
 
+async function readUserText(home: string): Promise<string | undefined> {
+  const file = path.join(home, path.posix.relative('~', userTableName))
+  try {
+    return await readTextFile(file)
+  } catch (error) {
+    if (readErrorField(error, 'code') === 'ENOENT') {
+      return '{}'
+    }
+    const detail = readErrorField(error, 'message')
+    throw new RefusalError(
+      message.problem.unreadable({ detail, file: userTableName }),
+      { cause: error }
+    )
+  }
+}
+
+async function readUserTable(home: string): Promise<Layer> {
+  const entry = parseContent(await readUserText(home), userTableName)
+  refuseUnknownKey(entry, tableKeyList, userTableName)
+  return readLayer(entry, userTableName)
+}
+
 async function readProject(root: string): Promise<Entry> {
   const file = path.join(root, configName)
   if (await isFile(file)) {
@@ -113,13 +139,17 @@ async function readProject(root: string): Promise<Entry> {
   return {}
 }
 
-async function readConfig(root: string): Promise<Config> {
+async function readConfig(root: string, home: string): Promise<Config> {
   const entry = await readProject(root)
   refuseUnknownKey(entry, projectKeyList, configName)
   const { filter = {}, path: pathKind = 'relative' } = entry
   return {
     filter: readFilter(filter),
-    layerList: [await readTable(), readLayer(entry, configName)],
+    layerList: [
+      await readTable(),
+      await readUserTable(home),
+      readLayer(entry, configName),
+    ],
     pathKind: readPathKind(pathKind),
   }
 }
@@ -131,4 +161,5 @@ export {
   configName,
   readConfig as readConfiguration,
   readTable,
+  userTableName,
 }

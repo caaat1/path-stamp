@@ -51,7 +51,7 @@ async function run(
   cwd: string,
   ...argumentList: readonly string[]
 ): Promise<Outcome> {
-  return await runCommand(argumentList, cwd)
+  return await runCommand(argumentList, { cwd, home: cwd })
 }
 
 function stamp(file: string): string {

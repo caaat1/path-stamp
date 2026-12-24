@@ -24,7 +24,7 @@ async function isFile(file: string): Promise<boolean> {
 async function readTextFile(file: string): Promise<string | undefined> {
   /* eslint-disable-next-line security/detect-non-literal-fs-filename --
      the tool reads files git tracks, the project’s
-     settings file and its own table (user, 2026-12-23) */
+     settings file and its language tables (user, 2026-12-24) */
   const content = await readFile(file)
   const decoder = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true })
   try {

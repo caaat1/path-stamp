@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
+import path from 'node:path'
 import { test } from 'node:test'
 
-import { configName } from './config.ts'
+import { configName, userTableName } from './config.ts'
 import { message } from './message.ts'
 import type { Entry } from './read.ts'
 import { RefusalError } from './refusal.ts'
@@ -18,6 +19,7 @@ import {
 } from './test/fixture.ts'
 
 const { expected, problem, summary } = message
+const userTablePath = path.posix.relative('~', userTableName)
 
 await test('an undecided type is asked about until the project decides it', async () => {
   const root = await makeRepository({
@@ -25,6 +27,7 @@ await test('an undecided type is asked about until the project decides it', asyn
   })
   const asked = summary.undecided({
     entryList: [{ count: 1, type: '.astro' }],
+    source: configName,
   })
   has(await run(root, 'check'), asked)
   await put(root, {
@@ -52,6 +55,35 @@ await test('an undecided type is asked about until the project decides it', asyn
     }),
   })
   lacks(await run(root, 'check'), asked)
+})
+
+await test('a type decided in the user table holds until a project overrules it', async () => {
+  const root = await makeRepository({ 'a.foo': 'run\n' })
+  await put(root, {
+    [userTablePath]: JSON.stringify({
+      language: { foo: { file: ['.foo'], open: '%%' } },
+    }),
+  })
+  await run(root, 'add')
+  assert.equal(await read(root, 'a.foo'), `%% ${marker} a.foo\n\nrun\n`)
+  await run(root, 'remove')
+  await put(root, {
+    [configName]: JSON.stringify({ language: { foo: { open: '!!' } } }),
+  })
+  await run(root, 'add')
+  assert.equal(await read(root, 'a.foo'), `!! ${marker} a.foo\n\nrun\n`)
+})
+
+await test('a faulty user table is refused by its own name', async () => {
+  const root = await makeRepository({ 'a.ts': 'run()\n' })
+  await put(root, { [userTablePath]: JSON.stringify({ filter: {} }) })
+  const text = problem.unknownKey({
+    key: 'filter',
+    knownList: ['head', 'language'],
+    source: userTableName,
+  })
+  await assert.rejects(run(root, 'add'), new RefusalError(text))
+  assert.equal(await read(root, 'a.ts'), 'run()\n')
 })
 
 await test('absolute paths are written when the project asks for them', async () => {

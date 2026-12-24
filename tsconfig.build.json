@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "declaration": false,
+    "isolatedDeclarations": false,
+    "noEmit": false,
+    "outDir": "dist",
+    "rootDir": "script"
+  },
+  "exclude": ["script/**/*.test.ts", "script/test"],
+  "extends": "./tsconfig.json",
+  "include": ["script"]
+}
