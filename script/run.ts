@@ -1,17 +1,13 @@
 import { parseArgs } from 'node:util'
 
 import { findCommand } from './command.ts'
-import { readConfiguration as readConfig } from './config.ts'
+import { type Location, readContext } from './context.ts'
 import { examine } from './examine.ts'
-import { buildTable } from './language.ts'
 import { message } from './message.ts'
 import { RefusalError } from './refusal.ts'
-import { findRoot, listNamed } from './repository.ts'
-import { buildStampReader } from './stamp.ts'
-import type { Context } from './survey.ts'
+import { listNamed } from './repository.ts'
 import { type Outcome, sweep } from './sweep.ts'
 
-type Location = Readonly<{ cwd: string; home: string }>
 type Reading = Readonly<{
   isDry: boolean
   isFull: boolean
@@ -37,14 +33,6 @@ function readArgument(argumentList: readonly string[]): Reading {
   return { isDry, isFull, isHelp, name, named }
 }
 
-async function prepare({ cwd, home }: Location): Promise<Context> {
-  const root = await findRoot(cwd)
-  const { filter, layerList, pathKind } = await readConfig(root, home)
-  const table = buildTable(layerList)
-  const reader = buildStampReader(table.languageList)
-  return { filter, pathKind, reader, root, table }
-}
-
 async function findPreviewFile(
   cwd: string,
   named: readonly string[]
@@ -62,7 +50,7 @@ async function preview(
   location: Location,
   named: readonly string[]
 ): Promise<Outcome> {
-  const context = await prepare(location)
+  const context = await readContext(location)
   const file = await findPreviewFile(location.cwd, named)
   const { language } = context.table.find(file)
   const candidate = { file, isChosen: true, language }
@@ -99,7 +87,7 @@ async function runCommand(
     const problem = message.problem.unknownCommand({ command: name })
     throw new RefusalError(`${problem}\n\n${message.usage}`)
   }
-  const context = await prepare(location)
+  const context = await readContext(location)
   const limit = await listLimit(location.cwd, named)
   return await sweep(context, { command, isDry, isFull, named: limit })
 }

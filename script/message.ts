@@ -88,6 +88,8 @@ const message = {
     notRepository: (part: Readonly<{ folder: string }>): string =>
       `${part.folder} is not inside a git repository; ` +
       'path-stamp works on tracked files only',
+    outsideProject: (part: Readonly<{ file: string; root: string }>): string =>
+      `"${part.file}" is not a file inside ${part.root}`,
     previewOne: 'preview takes exactly one tracked file',
     previewUnable: (
       part: Readonly<{

@@ -96,6 +96,35 @@ Put this in `.path-stamp.json` for one project, or in
 `~/.config/path-stamp/language.json` for all of yours. A project's word
 overrules yours, and yours the built-in one.
 
+## Use it from code
+
+The package also works on a text and a path, for an editor extension or a
+script of yours. It then reads and writes no source file, so the text can be
+unsaved, and the file new to git:
+
+```ts
+import { openProject } from 'path-stamp'
+
+const project = await openProject('/path/to/repository')
+
+const stamped = project.add({ file: 'src/user/avatar.ts', text })
+const moved = project.refresh({ file: 'src/user/picture.ts', text: stamped })
+const bare = project.remove({ file: 'src/user/picture.ts', text: moved })
+```
+
+- `openProject(folder)` finds the repository around a folder and reads its
+  settings and yours. Open it again when they change.
+- `add`, `refresh` and `remove` return the new text, or the same text when
+  there is nothing to change.
+- `examine` returns the stamp's `state` (`current`, `stale`, `missing`,
+  `outside`, `displaced` or `skipped`), the `path` it holds, the `reason` a
+  file can't be stamped, and the lines of displaced stamps.
+
+`file` is a full path or one from the repository's root. The `filter` isn't
+applied: you choose the files. Faulty settings, a folder outside a repository
+and a path outside the project throw a `RefusalError`. The package is an ES
+module and comes with its types.
+
 ## With Claude Code
 
 The repository is also a [Claude Code](https://claude.com/claude-code) skill:

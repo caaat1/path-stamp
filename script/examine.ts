@@ -193,4 +193,4 @@ async function examine(
   return buildPlainRecord(file, { reason, state })
 }
 
-export { type FileRecord, type FileState, type Setting, examine }
+export { type FileRecord, type FileState, type Setting, examine, judge }
