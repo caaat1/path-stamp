@@ -4,7 +4,7 @@
     "path-stamp": "dist/index.js"
   },
   "bugs": {
-    "url": "https://github.com/caaat1/path-stamp/issues"
+    "url": "https://github.com/caaat1/skill--path-stamp/issues"
   },
   "description": "Writes each code file's own path in a comment at its top, keeps it right after renames, and removes it on request.",
   "devDependencies": {
@@ -55,7 +55,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/caaat1/path-stamp.git"
+    "url": "git+https://github.com/caaat1/skill--path-stamp.git"
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",

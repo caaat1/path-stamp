@@ -129,7 +129,7 @@ module and comes with its types.
 
 The repository is also a [Claude Code](https://claude.com/claude-code) skill:
 clone it into `~/.claude/skills/path-stamp`, and Claude settles the filter
-and unknown file types with you in a dialogue. [`SKILL.md`](https://github.com/caaat1/path-stamp/blob/main/SKILL.md)
+and unknown file types with you in a dialogue. [`SKILL.md`](https://github.com/caaat1/skill--path-stamp/blob/main/SKILL.md)
 describes it. The clone runs as it is, without a build:
 
 ```sh
